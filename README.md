@@ -19,22 +19,31 @@ Project progress is often scattered across chat threads, screenshots, and meetin
 
 Clients do not need a Proofly account to review a shared project.
 
-## Project status
+## Live demo
 
-Proofly is a hackathon project in development. The planned MVP is the complete developer-to-client approval loop backed by Supabase. See [PLAN.md](PLAN.md) for the execution plan and [ARCHITECTURE.md](ARCHITECTURE.md) for the proposed technical design. Features described as planned are not necessarily implemented yet.
+https://proofly.panchalkalpesh.workers.dev/
 
-## Planned technology
+## Features
 
-- React, TypeScript, and Vite
-- Supabase Auth and PostgreSQL
-- Row Level Security for owner data
-- Supabase Edge Functions for token-authorized client access and decisions
-- Supabase Storage for optional private evidence attachments
-- Vercel or another public host for the deployed application
+- Developer email/password sign-in (Supabase Auth)
+- Create projects and publish progress updates with optional screenshot evidence
+- One private share link per project: hashed token, revocable, optional expiry
+- Public client portal (no account): review updates, approve or request changes with feedback
+- Decision history with timestamps, visible to the developer
+- Owner-only data via Row Level Security; private Storage bucket with short-lived signed URLs
+
+See [PLAN.md](PLAN.md) for the plan and [ARCHITECTURE.md](ARCHITECTURE.md) for the design.
+
+## Tech
+
+React, TypeScript and Vite on Cloudflare; Supabase Auth, Postgres + RLS, Storage and an Edge Function (`evidence-urls`). Client-link actions run as `SECURITY DEFINER` Postgres functions. Schema: `supabase/migrations/`.
 
 ## Running locally
 
-Local setup instructions will be added when the application scaffold and environment-variable names are established. The application will require a Supabase project; never commit secrets or expose a service-role key in frontend code.
+1. `npm install`
+2. Create a Supabase project and run the SQL in `supabase/migrations/` in order. Deploy `supabase/functions/evidence-urls` with "Verify JWT" off.
+3. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (publishable key only; never the service-role key).
+4. `npm run dev`
 
 ## Hackathon demo
 
