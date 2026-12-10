@@ -19,6 +19,8 @@ Client browser ── share token ── Edge Function ── Postgres
                                       └── authorized evidence access
 ```
 
+> **Implementation note:** The MVP implements the token-gated client workflow as `SECURITY DEFINER` Postgres functions called via Supabase RPC (`get_shared_project`, `submit_decision`, `create_share_link`, `revoke_share_links`) instead of Edge Functions. The security model is the same: only a token hash is stored, tokens are validated server-side, and clients have no direct table access. The schema lives in `supabase/migrations/`.
+
 ## 2. Planned stack
 
 - **Frontend:** React + TypeScript + Vite; responsive single-page application.
