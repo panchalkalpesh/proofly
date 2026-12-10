@@ -13,6 +13,7 @@ export interface Update {
   project_id: string
   title: string
   body: string | null
+  evidence_path: string | null
   status: Status
   created_at: string
 }
@@ -29,6 +30,7 @@ export interface SharedUpdate {
   id: string
   title: string
   body: string | null
+  evidence_path: string | null
   status: Status
   created_at: string
   latest_feedback: string | null
